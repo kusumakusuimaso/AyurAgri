@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap');
+
+:root {
+  /* Stitch Project 759273024390748864 Design Tokens */
+  --primary: #1A3C34;
+  --primary-light: #2B4D44;
+  --secondary: #D9C5B2;
+  --background: #F7FAF8;
+  --surface: #FFFFFF;
+  --text-main: #181C1C;
+  --text-muted: #414846;
+  --border: #E5E5E5;
+  --error: #BA1A1A;
+  --success: #1E7E34;
+  
+  --radius-sm: 0.5rem;
+  --radius-lg: 1.5rem;
+  
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 16px 32px -12px rgba(26, 60, 52, 0.08);
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(26, 60, 52, 0.15);
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 60, 52, 0.2);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: rgba(26, 60, 52, 0.05);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -16px rgba(26, 60, 52, 0.12);
+}
+
+/* Form Elements */
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #FDFDFD;
+  transition: var(--transition);
+  font-size: 0.9375rem;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  background: #FFFFFF;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(26, 60, 52, 0.05);
+}
+
+/* Badges */
+.badge {
+  padding: 0.5rem 1rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-normal { background: #E6F4EA; color: #1E7E34; }
+.badge-suspicious { background: #FCE8E8; color: #BA1A1A; border: 1px solid rgba(186, 26, 26, 0.1); }
+.badge-category { background: var(--secondary); color: var(--primary); opacity: 0.9; }
+
+/* Navbar/Sidebar Specifics */
+.nav-link {
+  display: block;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-link.active {
+  background: rgba(26, 60, 52, 0.08);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-link:hover:not(.active) {
+  background: rgba(26, 60, 52, 0.04);
+  color: var(--primary);
+}
+
+/* Utilities */
+.flex { display: flex; align-items: center; gap: 1rem; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  width: 100%; 
+  min-height: inherit;
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  background: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .flex { flex-direction: column; align-items: flex-start; }
+}
